@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataScript Compiler — DSL Data Processing Engine</title>
+    <meta name="description"
+        content="A powerful DSL-based data processing compiler. Upload CSV, JSON or Excel files and run custom DataScript commands to transform your data.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    
+    <div class="bg-particles" aria-hidden="true">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+    </div>
+
+    
+    <header class="app-header">
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="36" height="36" rx="10" fill="url(#grad1)" />
+                        <path d="M10 13l6 5-6 5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M20 23h6" stroke="#ffd166" stroke-width="2.5" stroke-linecap="round" />
+                        <defs>
+                            <linearGradient id="grad1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#ff7f50" />
+                                <stop offset="1" stop-color="#c4452f" />
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <h1>DataScript <span>Compiler</span></h1>
+                    <p class="brand-tagline">DSL-Powered Data Processing</p>
+                </div>
+            </div>
+            <nav class="header-actions">
+                <button id="dslRefButton" class="nav-btn" title="DSL Reference Guide" aria-label="View DSL Reference">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M9 2H5a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V9" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M13 2l5 5-5-5z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M13 2v5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                        <path d="M7 13h6M7 10h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                    DSL Reference
+                </button>
+                <button id="sampleButton" class="nav-btn nav-btn--accent" title="Load Sample Script"
+                    aria-label="Load a sample DSL script">
+                    <svg viewBox="0 0 20 20" fill="none">
+                        <path d="M10 3v14M3 10l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                    </svg>
+                    Load Sample
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    
+    <div class="status-bar" id="statusBar" aria-live="polite">
+        <span id="statusText" class="status-idle">
+            <svg viewBox="0 0 10 10" fill="none" aria-hidden="true">
+                <circle cx="5" cy="5" r="4" fill="currentColor" />
+            </svg>
+            Ready — Upload a file and write your DSL script to begin
+        </span>
+    </div>
+
+    
+    <main class="app-main">
+
+        
+        <section class="panel panel--editor" aria-label="Script Editor">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M4 7l4 3-4 3" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                            stroke-linejoin="round" />
+                        <path d="M12 14h4" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    <span>Script Editor</span>
+                </div>
+                <span class="panel-badge">DSL</span>
+            </div>
+            <div class="panel-body">
+
+                
+                <div class="form-group">
+                    <label for="csvFile" class="form-label">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M4 16v1a2 2 0 002 2h8a2 2 0 002-2v-1M12 8l-2-2-2 2M10 6v8" stroke="currentColor"
+                                stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        Data File
+                    </label>
+                    <div class="file-drop-zone" id="fileDropZone" tabindex="0" role="button"
+                        aria-label="Click or drag a file here to upload">
+                        <input type="file" id="csvFile" accept=".csv,.json,.xlsx,.xls" aria-label="Select data file">
+                        <div class="file-drop-ui" id="fileDropUI">
+                            <svg class="file-icon" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                                <rect x="6" y="4" width="22" height="32" rx="4" stroke="currentColor"
+                                    stroke-width="1.8" />
+                                <path d="M22 4v10h10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                                <path d="M13 21h14M13 26h10" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <p class="file-drop-text"><strong>Drop your file here</strong><br><span>or click to
+                                    browse</span></p>
+                            <p class="file-drop-types">CSV · JSON · XLSX · XLS</p>
+                        </div>
+                    </div>
+                    <div class="file-info" id="fileInfo" style="display:none;"></div>
+                </div>
+
+                
+                <div class="form-group">
+                    <label for="dslScript" class="form-label">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M5 6h10M5 10h6M5 14h8" stroke="currentColor" stroke-width="1.7"
+                                stroke-linecap="round" />
+                        </svg>
+                        DSL Script
+                    </label>
+                    <div class="editor-wrapper">
+                        <div class="editor-line-numbers" id="lineNumbers" aria-hidden="true">1</div>
+                        <textarea id="dslScript" spellcheck="false" autocomplete="off" autocorrect="off"
+                            autocapitalize="off"
+                            placeholder="-- Write your DataScript here...">DROP 'column_name';
+RENAME 'old' TO 'new';</textarea>
+                    </div>
+                </div>
+
+                
+                <div class="action-grid">
+                    <button id="runButton" class="action-btn action-btn--primary" aria-label="Run DSL Script">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M6 4l12 8-12 8V4z" fill="currentColor" />
+                        </svg>
+                        <span>Run Script</span>
+                    </button>
+                    <button id="clearButton" class="action-btn action-btn--ghost" type="button"
+                        aria-label="Clear all fields">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" />
+                        </svg>
+                        <span>Clear</span>
+                    </button>
+
+                    <a id="downloadLink" download style="display:none;" class="action-btn action-btn--success"
+                        aria-label="Download processed output file">
+                        <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                            <path d="M10 3v10M6 9l4 4 4-4M4 17h12" stroke="currentColor" stroke-width="1.8"
+                                stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <span>Download Output</span>
+                    </a>
+                </div>
+
+                
+                <div class="console-wrapper" id="consoleWrapper">
+                    <div class="console-header">
+                        <span class="console-title">
+                            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                                <rect x="1" y="1" width="14" height="14" rx="3" stroke="currentColor"
+                                    stroke-width="1.5" />
+                                <path d="M4 6l3 2-3 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                                <path d="M9 11h3" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
+                            </svg>
+                            Console Output
+                        </span>
+                        <button class="console-clear-btn" id="consoleClearBtn" type="button"
+                            aria-label="Clear console">Clear</button>
+                    </div>
+                    <div id="output" class="console-body" aria-live="polite">
+                        <span class="console-placeholder">Output will appear here after running your script…</span>
+                    </div>
+                    <div id="error-message" class="console-error" style="display:none;" role="alert"></div>
+                </div>
+
+            </div>
+        </section>
+
+        
+        <section class="panel panel--preview" aria-label="Data Preview">
+            <div class="panel-header">
+                <div class="panel-title">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <rect x="2" y="3" width="16" height="14" rx="2" stroke="currentColor" stroke-width="1.8" />
+                        <path d="M2 8h16M7 8v9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    </svg>
+                    <span>Data Preview</span>
+                </div>
+                <button id="togglePreviewBtn" class="toggle-btn" type="button" aria-pressed="false">
+                    <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                        <path d="M2 8s2-4 6-4 6 4 6 4-2 4-6 4-6-4-6-4z" stroke="currentColor" stroke-width="1.4" />
+                        <circle cx="8" cy="8" r="2" fill="currentColor" />
+                    </svg>
+                    Show Processed
+                </button>
+            </div>
+
+            
+            <div class="preview-stats" id="previewStats" style="display:none;">
+                <div class="stat-pill">
+                    <span class="stat-label">Rows</span>
+                    <span class="stat-value" id="statRows">—</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">Columns</span>
+                    <span class="stat-value" id="statCols">—</span>
+                </div>
+                <div class="stat-pill">
+                    <span class="stat-label">Mode</span>
+                    <span class="stat-value" id="statMode">Raw</span>
+                </div>
+            </div>
+
+            <div class="panel-body panel-body--preview">
+                <div id="previewTableContainer">
+                    <div id="previewTable">
+                        <div class="preview-empty">
+                            <svg viewBox="0 0 60 60" fill="none" aria-hidden="true">
+                                <rect x="8" y="8" width="44" height="44" rx="8" stroke="currentColor" stroke-width="1.5"
+                                    stroke-dasharray="4 3" />
+                                <path d="M30 22v16M22 30h16" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" />
+                            </svg>
+                            <p>Upload a data file to see a preview here</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <div id="dslRefModal" class="modal-overlay" role="dialog" aria-modal="true" aria-label="DSL Reference Guide"
+        style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                        <path d="M10 2a8 8 0 100 16A8 8 0 0010 2z" stroke="currentColor" stroke-width="1.8" />
+                        <path d="M10 10v4M10 7v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                    DSL Reference Guide
+                </div>
+                <button id="closeDslRef" class="modal-close" aria-label="Close reference guide">
+                    <svg viewBox="0 0 16 16" fill="none">
+                        <path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                
+                <div class="ref-section">
+                    <h3>📂 File / Data I/O</h3>
+                    <div class="ref-table">
+                        <div class="ref-row"><code>FETCH * WHERE 'col' > 5</code><span>Select columns (optionally
+                                filtered with WHERE)</span></div>
+                        <div class="ref-row"><code>SAVE 'output.csv'</code><span>Write the current dataset to a
+                                file</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="ref-section">
+                    <h3>✂️ Row / Column Manipulation</h3>
+                    <div class="ref-table">
+                        <div class="ref-row"><code>DROP 'column'</code><span>Remove a column from the dataset</span>
+                        </div>
+                        <div class="ref-row"><code>RENAME 'old' TO 'new'</code><span>Rename a column</span></div>
+                        <div class="ref-row"><code>HEAD 10</code><span>Keep first N rows</span></div>
+                        <div class="ref-row"><code>TAIL 10</code><span>Keep last N rows</span></div>
+                        <div class="ref-row"><code>SORT 'column' ASC</code><span>Sort by a column (ASC or DESC)</span>
+                        </div>
+                        <div class="ref-row"><code>SAMPLE 50</code><span>Random sample of N rows</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="ref-section">
+                    <h3>🧹 Null &amp; Duplicate Handling</h3>
+                    <div class="ref-table">
+                        <div class="ref-row"><code>DROPNA</code><span>Drop rows with any null value</span></div>
+                        <div class="ref-row"><code>FILLNA 'col' WITH 'value'</code><span>Fill nulls in a column with a
+                                value</span></div>
+                        <div class="ref-row"><code>DROP_DUPLICATES</code><span>Remove all duplicate rows</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="ref-section">
+                    <h3>🔍 Exploratory / Inspection</h3>
+                    <div class="ref-table">
+                        <div class="ref-row"><code>DESCRIBE</code><span>Statistical summary of all numeric
+                                columns</span></div>
+                        <div class="ref-row"><code>INFO</code><span>Column dtypes and non-null counts</span></div>
+                        <div class="ref-row"><code>SHAPE</code><span>Print (rows, columns) of the dataset</span></div>
+                        <div class="ref-row"><code>COLUMNS</code><span>List all column names</span></div>
+                        <div class="ref-row"><code>ISNULL</code><span>Boolean mask showing null cells</span></div>
+                        <div class="ref-row"><code>NOTNULL</code><span>Boolean mask showing non-null cells</span></div>
+                        <div class="ref-row"><code>VALUE_COUNTS 'col'</code><span>Frequency table for a column</span>
+                        </div>
+                    </div>
+                </div>
+
+                
+                <div class="ref-section">
+                    <h3>🔎 Filtering &amp; String Operations</h3>
+                    <div class="ref-table">
+                        <div class="ref-row"><code>FILTER 'pandas expression'</code><span>Filter rows via a pandas query
+                                expression</span></div>
+                        <div class="ref-row"><code>REPLACE 'old' WITH 'new' IN 'col'</code><span>Replace a value inside
+                                a column</span></div>
+                        <div class="ref-row"><code>STRIP 'col'</code><span>Strip leading/trailing whitespace from a
+                                string column</span></div>
+                        <div class="ref-row"><code>LOWER 'col'</code><span>Lowercase all values in a string
+                                column</span></div>
+                        <div class="ref-row"><code>UPPER 'col'</code><span>Uppercase all values in a string
+                                column</span></div>
+                        <div class="ref-row"><code>CONCAT 'col1' AND 'col2' AS 'new'</code><span>Concatenate two columns
+                                into a new one</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="ref-section">
+                    <h3>📊 Aggregation / Statistics</h3>
+                    <div class="ref-table">
+                        <div class="ref-row"><code>SUM 'col'</code><span>Sum of a numeric column</span></div>
+                        <div class="ref-row"><code>MEAN 'col'</code><span>Mean (average) of a numeric column</span>
+                        </div>
+                        <div class="ref-row"><code>MIN 'col'</code><span>Minimum value in a column</span></div>
+                        <div class="ref-row"><code>MAX 'col'</code><span>Maximum value in a column</span></div>
+                        <div class="ref-row"><code>COUNT 'col'</code><span>Count of non-null values in a column</span>
+                        </div>
+                        <div class="ref-row"><code>GROUPBY 'col' AGG 'func'</code><span>Group by a column and apply an
+                                aggregation</span></div>
+                    </div>
+                </div>
+
+                
+                <div class="ref-section">
+                    <h3>💡 Example Script</h3>
+                    <pre class="ref-example">FETCH * WHERE 'revenue' > 0;
+DROP 'internal_id';
+RENAME 'cust_name' TO 'customer';
+FILLNA 'revenue' WITH '0';
+DROP_DUPLICATES;
+LOWER 'customer';
+STRIP 'customer';
+SORT 'revenue' DESC;
+GROUPBY 'region' AGG 'sum';</pre>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    
+    <div id="loadingOverlay" class="loading-overlay" style="display:none;" aria-live="assertive"
+        aria-label="Processing...">
+        <div class="loading-card">
+            <div class="spinner" aria-hidden="true">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring spinner-ring--2"></div>
+            </div>
+            <p class="loading-text">Processing your script…</p>
+        </div>
+    </div>
+
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
